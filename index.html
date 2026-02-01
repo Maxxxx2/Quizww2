@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Seconde Guerre Mondiale - Accueil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sepia: #f4e8d0;
+            --dark-olive: #3d4a2c;
+            --vintage-red: #8b1e1e;
+            --aged-paper: #e8dcc4;
+            --ink-black: #1a1a1a;
+            --military-green: #4a5d3c;
+            --gold-accent: #d4a574;
+        }
+
+        body {
+            font-family: 'Libre Baskerville', serif;
+            background: linear-gradient(135deg, var(--aged-paper) 0%, var(--sepia) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.03) 2px, rgba(0,0,0,.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,.03) 2px, rgba(0,0,0,.03) 4px);
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(26,26,26,0.15) 100%);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 90%;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-card {
+            background: var(--sepia);
+            border: 3px double var(--dark-olive);
+            box-shadow: 
+                0 10px 40px rgba(0,0,0,0.3),
+                inset 0 0 60px rgba(212,165,116,0.1),
+                0 0 0 8px var(--aged-paper),
+                0 0 0 11px var(--dark-olive);
+            padding: 60px 50px;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .main-card::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 1px solid var(--gold-accent);
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .corner-decoration {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--dark-olive);
+        }
+
+        .corner-decoration.top-left {
+            top: 25px;
+            left: 25px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .corner-decoration.top-right {
+            top: 25px;
+            right: 25px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .corner-decoration.bottom-left {
+            bottom: 25px;
+            left: 25px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .corner-decoration.bottom-right {
+            bottom: 25px;
+            right: 25px;
+            border-left: none;
+            border-top: none;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            color: var(--vintage-red);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-family: 'Special Elite', monospace;
+            font-size: 1.2em;
+            color: var(--dark-olive);
+            letter-spacing: 2px;
+            border-top: 2px solid var(--dark-olive);
+            border-bottom: 2px solid var(--dark-olive);
+            padding: 10px 0;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .intro-text {
+            font-size: 1.1em;
+            color: var(--ink-black);
+            line-height: 1.6;
+            margin-top: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .option-card {
+            background: var(--aged-paper);
+            border: 3px solid var(--dark-olive);
+            padding: 30px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .option-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(74,93,60,0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .option-card:hover::before {
+            left: 100%;
+        }
+
+        .option-card:hover {
+            transform: translateX(10px);
+            box-shadow: 
+                -10px 10px 30px rgba(0,0,0,0.3),
+                inset 0 0 20px rgba(74,93,60,0.1);
+            border-color: var(--military-green);
+        }
+
+        .option-card::after {
+            content: '→';
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2em;
+            color: var(--vintage-red);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .option-card:hover::after {
+            opacity: 1;
+            right: 20px;
+        }
+
+        .option-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--vintage-red);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .option-description {
+            font-size: 1em;
+            color: var(--ink-black);
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .option-badge {
+            font-family: 'Special Elite', monospace;
+            display: inline-block;
+            background: var(--dark-olive);
+            color: var(--sepia);
+            padding: 5px 15px;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            border: 1px solid var(--military-green);
+        }
+
+        .signature {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px solid var(--dark-olive);
+            opacity: 0.7;
+        }
+
+        .signature p {
+            font-family: 'Special Elite', monospace;
+            font-size: 0.9em;
+            color: var(--military-green);
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .main-card {
+                padding: 40px 25px;
+            }
+            
+            .option-title {
+                font-size: 1.4em;
+            }
+
+            .option-card {
+                padding: 20px;
+            }
+
+            .option-card::after {
+                font-size: 1.5em;
+            }
+        }
+
+        .divider {
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--dark-olive), transparent);
+            margin: 30px auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-card">
+            <div class="corner-decoration top-left"></div>
+            <div class="corner-decoration top-right"></div>
+            <div class="corner-decoration bottom-left"></div>
+            <div class="corner-decoration bottom-right"></div>
+            
+            <header>
+                <h1>Quiz<br>1939-1945</h1>
+                <div class="subtitle">Seconde Guerre Mondiale</div>
+                <p class="intro-text">
+                    Testez vos connaissances sur les dates clés de la Seconde Guerre mondiale. 
+                    Choisissez votre séquence et relevez le défi !
+                </p>
+            </header>
+
+            <div class="divider"></div>
+
+            <div class="options-container">
+                <div class="option-card" onclick="window.location.href='quiz-sequence3.html'">
+                    <div class="option-title">Séquence 3</div>
+                    <div class="option-description">
+                        Les dates essentielles de la Seconde Guerre mondiale
+                    </div>
+                    <div class="option-description">
+                        De l'invasion de la Pologne à la bataille de Stalingrad
+                    </div>
+                    <span class="option-badge">44 QUESTIONS</span>
+                </div>
+
+                <div class="option-card" onclick="window.location.href='quiz-sequence4.html'">
+                    <div class="option-title">Séquence 4</div>
+                    <div class="option-description">
+                        Les événements majeurs la seconde guerre Mondiale en France
+                    </div>
+                    <div class="option-description">
+                        Du débarquement en Normandie à la capitulation finale
+                    </div>
+                    <span class="option-badge">31 QUESTIONS</span>
+                </div>
+
+                <div class="option-card" onclick="window.location.href='quiz-ww2.html'">
+                    <div class="option-title">Séquences 3 et 4</div>
+                    <div class="option-description">
+                        Le quiz complet réunissant toutes les dates clés
+                    </div>
+                    <div class="option-description">
+                        De 1939 à 1945 : l'ensemble de la chronologie
+                    </div>
+                    <span class="option-badge">70 QUESTIONS</span>
+                </div>
+            </div>
+
+            <div class="signature">
+                <p>Créé par Maxx</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
